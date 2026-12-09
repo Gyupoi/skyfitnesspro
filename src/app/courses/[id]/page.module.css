@@ -1,0 +1,287 @@
+.page {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 50px 140px 20px;
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 60px;
+}
+
+.logo {
+  display: block;
+  width: 220px;
+  height: 35px;
+}
+
+.logo img {
+  display: block;
+  width: 220px;
+  height: 35px;
+}
+
+.tagline {
+  margin-top: 15px;
+  font-size: 18px;
+  line-height: 19.8px;
+}
+
+/* Баннер */
+.banner {
+  position: relative;
+  min-height: 310px;
+  overflow: hidden;
+  border-radius: 30px;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.banner h1 {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  font-size: 60px;
+  font-weight: 500;
+  line-height: 66px;
+}
+
+.bannerImage {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 65%;
+}
+
+.bannerImage img {
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+/* Секции */
+.section {
+  margin-top: 60px;
+}
+
+.section h2 {
+  margin-bottom: 40px;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 44px;
+}
+
+/* «Подойдет для вас, если» */
+.fitting {
+  display: flex;
+  gap: 17px;
+  list-style: none;
+}
+
+.fitting li {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 25px;
+  min-height: 141px;
+  padding: 20px;
+  box-sizing: border-box;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #151720 0%, #1e212e 100%);
+  color: #fff;
+}
+
+.number {
+  flex-shrink: 0;
+  color: #bceb30;
+  font-size: 75px;
+  font-weight: 500;
+  line-height: 101px;
+}
+
+.fittingText {
+  font-size: 24px;
+  line-height: 26.4px;
+}
+
+/* Направления: 3 колонки по 2 пункта, заполнение сверху вниз */
+.directions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, auto);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 34px 124px;
+  padding: 30px;
+  box-sizing: border-box;
+  border-radius: 28px;
+  background: #bceb30;
+  list-style: none;
+}
+
+.directions li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  line-height: 26.4px;
+}
+
+.directions svg {
+  flex-shrink: 0;
+}
+
+/* Блок «Начните путь к новому телу» */
+.cta {
+  position: relative;
+  min-height: 486px;
+  margin-top: 100px;
+  padding: 40px;
+  box-sizing: border-box;
+  border-radius: 30px;
+  background: #fff;
+  box-shadow: 0 4px 67px -12px rgba(0, 0, 0, 0.13);
+}
+
+/* Линии на фоне блока (SVG из макета), обрезаются по скруглению */
+.ctaBg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 30px;
+  pointer-events: none;
+}
+
+.ctaBg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.ctaContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 437px;
+}
+
+.ctaContent h2 {
+  font-size: 60px;
+  font-weight: 500;
+  line-height: 60px;
+}
+
+.ctaContent ul {
+  list-style: none;
+  font-size: 24px;
+  line-height: 26.4px;
+}
+
+.ctaContent li + li {
+  margin-top: 0;
+}
+
+/* Картинка выступает за верх блока на 102px, как в макете */
+.ctaImage {
+  position: absolute;
+  top: -102px;
+  right: 31px;
+  width: 514px;
+  height: auto;
+}
+
+@media (max-width: 1200px) {
+  .ctaImage,
+  .ctaBg {
+    display: none;
+  }
+
+  .cta {
+    min-height: 0;
+  }
+
+  .page {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .fitting {
+    flex-direction: column;
+  }
+
+  .directions {
+    grid-auto-flow: row;
+    grid-template-rows: none;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 20px 15px;
+  }
+
+  .header {
+    margin-bottom: 40px;
+  }
+
+  .banner {
+    min-height: 200px;
+    padding: 20px;
+  }
+
+  .banner h1 {
+    font-size: 32px;
+    line-height: 35px;
+  }
+
+  .bannerImage {
+    width: 100%;
+    opacity: 0.9;
+  }
+
+  .section {
+    margin-top: 40px;
+  }
+
+  .section h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    line-height: 26px;
+  }
+
+  .number {
+    font-size: 48px;
+    line-height: 60px;
+  }
+
+  .fittingText,
+  .directions li,
+  .ctaContent ul {
+    font-size: 18px;
+    line-height: 20px;
+  }
+
+  .directions {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .cta {
+    margin-top: 40px;
+    padding: 20px;
+  }
+
+  .ctaContent h2 {
+    font-size: 32px;
+    line-height: 35px;
+  }
+}

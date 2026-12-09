@@ -166,3 +166,15 @@
     width: calc(100% - 60px);
   }
 }
+
+/* Вся картинка — ссылка на страницу курса (кнопка «+» лежит поверх) */
+.course-card__link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.course-card__add:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

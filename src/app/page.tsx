@@ -1,17 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import CourseCard from "@/components/CourseCard";
-import ScrollToTop from "@/components/ScrollToTop";
+import CourseCard from "@/components/courses/CourseCard";
+import ScrollToTop from "@/components/layout/ScrollToTop";
 import { getCourses } from "@/api/courses";
 import styles from "./page.module.css";
-
-const courseImages: Record<string, string> = {
-  ab1c3f: "/images/yoga.png",
-  "6i67sm": "/images/step-aerobics.png",
-  kfpq8e: "/images/stretching.png",
-  q02a6i: "/images/bodyflex.png",
-  ypox9r: "/images/fitness.png",
-};
+import AuthModal from "@/components/auth/AuthModal";
+import { courseImages } from "@/lib/courseMeta";
 
 export default async function Home() {
   const courses = await getCourses();
@@ -30,9 +24,7 @@ export default async function Home() {
           />
         </Link>
 
-        <button className={styles["login-button"]} type="button">
-          Войти
-        </button>
+        <AuthModal />
       </header>
 
       <section className={styles.hero}>
@@ -61,6 +53,7 @@ export default async function Home() {
           {sortedCourses.map((course) => (
             <CourseCard
               key={course._id}
+              id={course._id}
               title={course.nameRU}
               image={courseImages[course._id]}
               durationInDays={course.durationInDays}

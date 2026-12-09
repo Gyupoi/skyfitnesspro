@@ -1,10 +1,12 @@
 import Image from "next/image";
+import Link from "next/link";
 import styles from "./CourseCard.module.css";
-import addIcon from "../../public/icons/add-in-circle.svg";
-import calendarIcon from "../../public/icons/IconCalendar.svg";
-import clockIkon from "../../public/icons/IconClock.svg";
+import CourseCardAdd from "./CourseCardAdd";
+import calendarIcon from "../../../public/icons/IconCalendar.svg";
+import clockIkon from "../../../public/icons/IconClock.svg";
 
 type CourseCardProps = {
+  id: string;
   title: string;
   image: string;
   durationInDays: number;
@@ -16,8 +18,14 @@ type CourseCardProps = {
 };
 
 function DifficultyIcon({ difficulty }: { difficulty: string }) {
+  // API отдаёт сложность по-русски ("сложный"); английские значения оставлены на всякий случай
+  const level = difficulty.toLowerCase();
   const activeBars =
-    difficulty === "beginner" ? 1 : difficulty === "medium" ? 2 : 3;
+    level.startsWith("нач") || level === "beginner"
+      ? 1
+      : level.startsWith("сред") || level === "medium"
+        ? 2
+        : 3;
 
   return (
     <svg
@@ -55,6 +63,7 @@ function DifficultyIcon({ difficulty }: { difficulty: string }) {
 }
 
 export default function CourseCard({
+  id,
   title,
   image,
   durationInDays,
@@ -71,17 +80,19 @@ export default function CourseCard({
           sizes="(max-width: 520px) 100vw, (max-width: 1200px) 50vw, 360px"
         />
 
-        <button
-          className={styles["course-card__add"]}
-          type="button"
-          aria-label={`Добавить курс ${title}`}
-        >
-          <Image src={addIcon} alt="" width={32} height={32} />
-        </button>
+        <Link
+          className={styles["course-card__link"]}
+          href={`/courses/${id}`}
+          aria-label={`Открыть курс ${title}`}
+        />
+
+        <CourseCardAdd courseId={id} title={title} />
       </div>
 
       <div className={styles["course-card__content"]}>
-        <h2>{title}</h2>
+        <h2>
+          <Link href={`/courses/${id}`}>{title}</Link>
+        </h2>
 
         <div className={styles["course-card__details"]}>
           <span>

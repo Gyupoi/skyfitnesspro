@@ -17,3 +17,16 @@
   color: #000000;
   cursor: pointer;
 }
+
+.button {
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.button:hover {
+  background: #c6ff00;
+}
+
+.button:active {
+  background: #000;
+  color: #fff;
+}

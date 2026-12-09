@@ -40,10 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-/ Figma exports and temporary project
-/figma-auth.json
-/figma-main.json
-/figma-pages.json
-/card-figma.json
-/figma-styles.txt
-/skyfitnesspro-temp/
+# Figma exports and temporary project
+/figma-full.json
